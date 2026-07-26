@@ -11,9 +11,10 @@
     "build": "npm run build:renderer && npm run build:main",
     "build:renderer": "vite build",
     "build:main": "tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json",
-    "bundle:whisper": "node ./scripts/bundle-whisper-win.mjs",
-    "build:win": "node ./scripts/bump-version.mjs && npm run build && electron-builder --win --x64",
-    "build:win:current": "npm run build && electron-builder --win --x64"
+    "bundle:whisper": "node ./scripts/fetch-whisper-prebuilt.mjs",
+    "icons": "node ./scripts/render-icon.mjs && node ./scripts/render-icon-win.mjs",
+    "build:win": "node ./scripts/bump-version.mjs && npm run icons && npm run build && node ./scripts/validate-build.mjs && electron-builder --win --x64",
+    "build:win:current": "npm run build && node ./scripts/validate-build.mjs && electron-builder --win --x64"
   },
   "keywords": [],
   "author": "",
@@ -34,6 +35,7 @@
     "electron": "^37.5.1",
     "electron-builder": "^26.0.12",
     "playwright": "^1.59.1",
+    "png-to-ico": "^3.0.2",
     "typescript": "^5.9.3",
     "vite": "^7.1.10",
     "wait-on": "^9.0.1"

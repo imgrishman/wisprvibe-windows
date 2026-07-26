@@ -3,7 +3,7 @@ import { createConnection } from 'node:net';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { basename } from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { log } from './logger';
 import { normalizeLanguageCode, type TranscribeOptions } from './transcriber';
 import { bundledWhisperServerPath, whisperBackendsPath } from './whisperBinaries';
@@ -85,7 +85,9 @@ export async function ensureWhisperServer(modelPath: string): Promise<boolean> {
     const threads = whisperThreadCount();
     const backends = whisperBackendsPath();
     const env = { ...process.env };
-    if (existsSync(backends)) env.GGML_BACKEND_PATH = backends;
+    if (existsSync(backends) && readdirSync(backends).some((f) => f.endsWith('.dll') || f.endsWith('.so'))) {
+      env.GGML_BACKEND_PATH = backends;
+    }
 
     const child = spawn(
       bin,
@@ -99,7 +101,7 @@ export async function ensureWhisperServer(modelPath: string): Promise<boolean> {
         '-bo', '1',
         '-nt'
       ],
-      { env, stdio: ['ignore', 'pipe', 'pipe'] }
+      { env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }
     );
 
     serverProcess = child;

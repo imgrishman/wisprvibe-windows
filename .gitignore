@@ -76,6 +76,10 @@ test-results/
 *.bin
 !resources/whisper/**/*.bin
 
+# ───── Whisper prebuilt binaries (fetched via npm run bundle:whisper) ─────
+resources/whisper/*.dll
+resources/whisper/*.exe
+
 # ───── Temp ─────
 tmp/
 temp/

@@ -41,6 +41,9 @@ export function createTray(h: TrayHandlers): Tray {
     const template = nativeImage.createFromPath(trayImagePath);
     template.setTemplateImage(true);
     tray.setImage(template);
+  } else if (process.platform === 'win32' && hasImage) {
+    const image = nativeImage.createFromPath(trayImagePath);
+    if (!image.isEmpty()) tray.setImage(image.resize({ width: 16, height: 16 }));
   }
 
   return tray;

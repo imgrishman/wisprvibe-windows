@@ -12,12 +12,23 @@ asarUnpack:
 win:
   target:
     - nsis
-  icon: resources/icon.svg
+  icon: resources/icon.ico
   artifactName: WisprVibe-${version}-x64-setup.${ext}
 nsis:
   oneClick: false
-  allowToChangeInstallationDirectory: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: WisprVibe
+  runAfterFinish: true
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  uninstallDisplayName: WisprVibe
 extraResources:
+  - from: resources/icon.ico
+    to: icon.ico
   - from: resources/tray.png
     to: tray.png
   - from: resources/tray@2x.png

@@ -56,6 +56,7 @@ import {
 } from './store';
 import { TranscriptionQueue } from './transcriptionQueue';
 import { createTray } from './tray';
+import { prewarmAutomationWorker, stopAutomationWorker } from './winAutomation';
 import { ensureWhisperServer, stopWhisperServer } from './whisperServer';
 import { createFlowBarWindow, createHubWindow, createRecorderWindow, createWelcomeWindow, setFlowBarInteractive } from './windows';
 
@@ -65,6 +66,10 @@ const queue = new TranscriptionQueue();
 
 installCrashGuard();
 
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+if (!gotSingleInstanceLock) {
+  app.quit();
+}
 let flowBarWindow: BrowserWindow | null = null;
 let hubWindow: BrowserWindow | null = null;
 let recorderWindow: BrowserWindow | null = null;
@@ -87,11 +92,22 @@ const WARNING_AT_MS = 19 * 60 * 1000;
 
 function showHubAt(section: string): void {
   if (!hubWindow) return;
-  hubWindow.show();
-  hubWindow.focus();
   const safe = validateHubSection(section);
-  hubWindow.webContents.executeJavaScript(`window.location.hash = ${JSON.stringify(safe)}`).catch(() => undefined);
+  const reveal = (): void => {
+    hubWindow?.show();
+    hubWindow?.focus();
+    hubWindow?.webContents.executeJavaScript(`window.location.hash = ${JSON.stringify(safe)}`).catch(() => undefined);
+  };
+  if (hubWindow.webContents.isLoading()) {
+    hubWindow.once('ready-to-show', reveal);
+  } else {
+    reveal();
+  }
 }
+
+app.on('second-instance', () => {
+  showHubAt('home');
+});
 
 function recreateRecorderWindow(): void {
   if (recorderWindow && !recorderWindow.isDestroyed()) {
@@ -673,13 +689,22 @@ async function recoverOrphans(): Promise<void> {
   }
 }
 
+if (gotSingleInstanceLock) {
 app.whenReady().then(async () => {
   cleanupOrphans();
   registerIpcHandlers();
 
-  const dockIconPath = assetPath('icon.icns');
-  if (existsSync(dockIconPath)) {
-    app.dock?.setIcon(nativeImage.createFromPath(dockIconPath));
+  if (process.platform === 'win32') {
+    app.setAppUserModelId('com.grish.wisprvibe');
+    // Compile the SendKeys/.NET helpers now so the first paste is instant.
+    prewarmAutomationWorker();
+  }
+
+  if (process.platform === 'darwin') {
+    const dockIconPath = assetPath('icon.icns');
+    if (existsSync(dockIconPath)) {
+      app.dock?.setIcon(nativeImage.createFromPath(dockIconPath));
+    }
   }
 
   flowBarWindow = createFlowBarWindow();
@@ -703,6 +728,9 @@ app.whenReady().then(async () => {
       showWelcome();
       setMeta({ welcomeShownAt: Date.now(), appVersion: app.getVersion() });
     }, 800);
+  } else if (process.platform === 'win32') {
+    // Windows users expect a window when launching from Start/Desktop.
+    setTimeout(() => showHubAt('home'), 600);
   }
 
   setTimeout(() => {
@@ -737,7 +765,7 @@ app.whenReady().then(async () => {
   const whisperCheck = await warmupWhisperCli();
   if (!whisperCheck.available) {
     log(`whisper_cli_unavailable:${whisperCheck.error ?? 'unknown'}:${whisperCheck.path}`);
-    notify('error', 'whisper-cli not found. Run scripts/bundle-whisper-win.mjs before building.');
+    notify('error', 'Speech engine missing or blocked. Try reinstalling WisprVibe.');
   }
   whisperCliStatus = whisperCheck;
   try {
@@ -854,7 +882,8 @@ app.whenReady().then(async () => {
   powerMonitor.on('resume', () => log(`latency:resume:${Date.now()}`));
 
   app.on('activate', () => showHubAt('home'));
-});
+  });
+}
 
 app.on('window-all-closed', () => {
   // tray app — keep running
@@ -863,6 +892,7 @@ app.on('window-all-closed', () => {
 app.on('before-quit', () => {
   clearTimers();
   void stopWhisperServer();
+  stopAutomationWorker();
   for (const win of [flowBarWindow, hubWindow, recorderWindow, welcomeWindow]) {
     if (win && !win.isDestroyed()) {
       win.removeAllListeners('close');

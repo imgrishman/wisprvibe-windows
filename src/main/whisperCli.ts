@@ -60,7 +60,7 @@ export async function resolveWhisperCli(): Promise<string> {
 export async function ensureWhisperCli(): Promise<{ available: boolean; path: string; error?: string }> {
   const path = await resolveWhisperCli();
   return new Promise((resolve) => {
-    const child = spawn(path, ['--help']);
+    const child = spawn(path, ['--help'], { windowsHide: true });
     let resolved = false;
     const finish = (result: { available: boolean; path: string; error?: string }) => {
       if (resolved) return;

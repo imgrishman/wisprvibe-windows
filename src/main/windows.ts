@@ -1,18 +1,27 @@
-import { BrowserWindow, nativeImage, screen, type WebPreferences } from 'electron';
+import { BrowserWindow, nativeImage, screen, type BrowserWindowConstructorOptions, type WebPreferences } from 'electron';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { log } from './logger';
 import { assetPath } from './paths';
 
 const windowIcon = (() => {
-  const p = assetPath('icon.icns');
+  const name = process.platform === 'win32' ? 'icon.ico' : 'icon.icns';
+  const p = assetPath(name);
   return existsSync(p) ? nativeImage.createFromPath(p) : undefined;
 })();
 
 const renderer = process.env.VITE_DEV_SERVER_URL;
 
-function resolveUrl(page: string): string {
-  if (renderer) return `${renderer}/src/renderer/${page}`;
-  return `file://${join(__dirname, '../../renderer/src/renderer', page)}`;
+function rendererFile(page: string): string {
+  return join(__dirname, '../../renderer/src/renderer', page);
+}
+
+function loadRendererPage(win: BrowserWindow, page: string): void {
+  if (renderer) {
+    void win.loadURL(`${renderer}/src/renderer/${page}`);
+    return;
+  }
+  void win.loadFile(rendererFile(page));
 }
 
 function preloadPath(): string {
@@ -42,6 +51,17 @@ function guardNavigation(win: BrowserWindow): void {
       (renderer ? url.startsWith(renderer) : false);
     if (!allowed) event.preventDefault();
   });
+  win.webContents.on('did-fail-load', (_event, code, desc, url) => {
+    log(`window_load_failed:${code}:${desc}:${url}`);
+  });
+}
+
+function macTitleBarOptions(): Pick<BrowserWindowConstructorOptions, 'titleBarStyle' | 'trafficLightPosition'> {
+  if (process.platform !== 'darwin') return {};
+  return {
+    titleBarStyle: 'hiddenInset',
+    trafficLightPosition: { x: 16, y: 16 }
+  };
 }
 
 export function welcomeHtmlPath(): string {
@@ -71,7 +91,7 @@ export function createFlowBarWindow(): BrowserWindow {
   win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
   win.setAlwaysOnTop(true, 'screen-saver');
   win.setIgnoreMouseEvents(true, { forward: true });
-  win.loadURL(resolveUrl('orb/orb.html'));
+  loadRendererPage(win, 'orb/orb.html');
   return win;
 }
 
@@ -94,12 +114,11 @@ export function createHubWindow(): BrowserWindow {
     title: 'WisprVibe',
     icon: windowIcon,
     backgroundColor: '#0a0b0f',
-    titleBarStyle: 'hiddenInset',
-    trafficLightPosition: { x: 16, y: 16 },
+    ...macTitleBarOptions(),
     webPreferences: secureWebPreferences(preloadPath())
   });
   guardNavigation(win);
-  win.loadURL(resolveUrl('hub/hub.html'));
+  loadRendererPage(win, 'hub/hub.html');
   win.on('close', (e) => {
     e.preventDefault();
     win.hide();
@@ -117,16 +136,15 @@ export function createWelcomeWindow(): BrowserWindow {
     title: 'Welcome to WisprVibe',
     icon: windowIcon,
     backgroundColor: '#0a0b0f',
-    titleBarStyle: 'hiddenInset',
-    trafficLightPosition: { x: 16, y: 16 },
+    ...macTitleBarOptions(),
     webPreferences: secureWebPreferences(welcomePreloadPath())
   });
   guardNavigation(win);
   const html = welcomeHtmlPath();
   if (existsSync(html)) {
-    win.loadURL(`file://${html}`);
+    void win.loadFile(html);
   } else {
-    win.loadURL(`data:text/html;charset=utf-8,<h1>Welcome guide not found</h1>`);
+    void win.loadURL(`data:text/html;charset=utf-8,<h1>Welcome guide not found</h1>`);
   }
   return win;
 }
@@ -137,6 +155,6 @@ export function createRecorderWindow(): BrowserWindow {
     webPreferences: secureWebPreferences(preloadPath())
   });
   guardNavigation(win);
-  win.loadURL(resolveUrl('recorder.html'));
+  loadRendererPage(win, 'recorder.html');
   return win;
 }

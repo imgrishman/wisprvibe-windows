@@ -47,6 +47,9 @@ export function derivePermissionMode(snapshot: PermissionSnapshot): PermissionMo
 }
 
 export async function requestMicrophone(): Promise<boolean> {
+  // askForMediaAccess is macOS-only; Windows prompts via getUserMedia in the
+  // recorder window instead (see RecorderBridge.requestMicrophoneAccess).
+  if (process.platform !== 'darwin') return false;
   return systemPreferences.askForMediaAccess('microphone');
 }
 

@@ -56,6 +56,14 @@ export class HotkeyService {
   private ensureListener(): GlobalKeyboardListener {
     if (!this.listener) {
       this.listener = new GlobalKeyboardListener({
+        windows: {
+          onError: (code) => {
+            this.startupOk = false;
+            this.startupError = `WinKeyServer error: ${code}`;
+            log(`hotkey_win_error:${code}`);
+            this.scheduleRestart();
+          }
+        },
         mac: {
           onError: (code) => {
             this.startupOk = false;

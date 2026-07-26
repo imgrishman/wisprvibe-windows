@@ -1,9 +1,7 @@
 import { clipboard } from 'electron';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { log } from './logger';
 import type { DeliverySegment } from './postprocess';
-
-const execFileAsync = promisify(execFile);
+import { sendEnterKey, sendPasteShortcut, sendTextKeystrokes } from './winAutomation';
 
 export interface DeliveryOptions {
   pasteEnabled: boolean;
@@ -13,45 +11,19 @@ export interface DeliveryOptions {
 }
 
 async function pasteClipboard(): Promise<void> {
+  // Give the clipboard write a beat to settle before Ctrl+V lands.
   await new Promise((r) => setTimeout(r, 8));
-  await execFileAsync(
-    'powershell.exe',
-    [
-      '-NoProfile',
-      '-Command',
-      'Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait("^v")'
-    ],
-    { windowsHide: true }
-  ).catch(() => undefined);
+  await sendPasteShortcut().catch((err) => log(`delivery_paste_failed:${String(err)}`));
 }
 
 async function typeKeystrokes(text: string): Promise<void> {
   if (!text) return;
-  const escaped = text
-    .replace(/[+^%~()[\]{}]/g, '{$&}')
-    .replace(/'/g, "''");
-  await execFileAsync(
-    'powershell.exe',
-    [
-      '-NoProfile',
-      '-Command',
-      `Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('${escaped}')`
-    ],
-    { windowsHide: true }
-  ).catch(() => undefined);
+  await sendTextKeystrokes(text).catch((err) => log(`delivery_type_failed:${String(err)}`));
 }
 
 async function pressEnter(): Promise<void> {
   await new Promise((r) => setTimeout(r, 20));
-  await execFileAsync(
-    'powershell.exe',
-    [
-      '-NoProfile',
-      '-Command',
-      'Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")'
-    ],
-    { windowsHide: true }
-  ).catch(() => undefined);
+  await sendEnterKey().catch((err) => log(`delivery_enter_failed:${String(err)}`));
 }
 
 export async function deliverText(text: string, opts: DeliveryOptions): Promise<void> {

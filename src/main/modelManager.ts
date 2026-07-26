@@ -1,7 +1,6 @@
 import { app } from 'electron';
 import { spawn } from 'node:child_process';
-import { createWriteStream, existsSync, mkdirSync, openSync, readSync, closeSync, statSync, rmSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { createReadStream, createWriteStream, existsSync, mkdirSync, openSync, readSync, closeSync, statSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { get } from 'node:https';
@@ -121,6 +120,17 @@ async function downloadWithNodeHttps(url: string, dest: string): Promise<void> {
   });
 }
 
+/** Hash the file as a stream — the model is ~1.5GB, far too big to buffer. */
+async function sha256File(path: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const hash = createHash('sha256');
+    const stream = createReadStream(path);
+    stream.on('data', (chunk) => hash.update(chunk));
+    stream.on('end', () => resolve(hash.digest('hex')));
+    stream.on('error', reject);
+  });
+}
+
 export async function ensureModel(modelName = MODEL_FILE): Promise<string> {
   const safeName = validateModelName(modelName);
   const modelPath = getModelPath(safeName);
@@ -137,9 +147,10 @@ export async function ensureModel(modelName = MODEL_FILE): Promise<string> {
   log(`model_download_start:${MODEL_URL}`);
 
   // Prefer curl on macOS — it follows redirects, retries, and validates
-  // SSL certs out of the box. Fall back to Node's https if curl is missing.
+  // SSL certs out of the box. On Windows use Node's https, which also
+  // reports download progress to the Hub.
   try {
-    if (existsSync('/usr/bin/curl')) {
+    if (process.platform === 'darwin' && existsSync('/usr/bin/curl')) {
       await downloadWithCurl(MODEL_URL, modelPath);
     } else {
       await downloadWithNodeHttps(MODEL_URL, modelPath);
@@ -157,7 +168,7 @@ export async function ensureModel(modelName = MODEL_FILE): Promise<string> {
     throw new Error(errMsg);
   }
 
-  const digest = createHash('sha256').update(await readFile(modelPath)).digest('hex');
+  const digest = await sha256File(modelPath);
   log(`model_sha256:${digest}`);
 
   log(`model_download_done:${modelPath}:size=${statSync(modelPath).size}`);

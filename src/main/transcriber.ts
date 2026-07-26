@@ -100,7 +100,7 @@ export async function transcribeFile(
       args.push('--prompt', opts.prompt.trim());
     }
 
-    const child = spawn(cliPath, args);
+    const child = spawn(cliPath, args, { windowsHide: true });
     let stderr = '';
     const timer = setTimeout(() => {
       child.kill('SIGKILL');

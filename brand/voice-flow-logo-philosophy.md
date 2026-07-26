@@ -1,0 +1,11 @@
+## Signal Orbit
+
+Voice Flow should feel precise, quiet, and intelligently alive. The identity should avoid loud consumer-assistant tropes and instead present voice as a controlled field: captured, shaped, and released with intent. The mark should suggest motion without chaos, intelligence without coldness, and immediacy without visual noise. Every line should feel meticulously crafted, reduced until only the essential geometry remains.
+
+The core visual language is built from three ideas: a listening point, a flowing path, and a stable boundary. The listening point is the human voice condensed into a single luminous center. The flowing path represents thought becoming text through smooth orbital movement rather than jagged waveforms. The stable boundary gives the system trust: a contained form that feels dependable on a Dock, in a menu bar, or on a settings screen. The final result should look like it was refined by hand over many hours, with painstaking attention to spacing, curvature, and optical balance.
+
+Color should communicate confidence and calm. A deep graphite or midnight base anchors the mark, while a cool cyan glow introduces responsiveness and technical sharpness. The palette should feel premium and durable rather than trendy. Contrast matters at small sizes, so the mark must remain crisp and legible in a 16px tray icon while still feeling elegant at 1024px app-icon scale. This requires master-level restraint and careful proportioning rather than decorative detail.
+
+Composition should reward stillness. The logo must read instantly as a single object, but on a second look it should reveal a choreography of loops, nodes, and directional flow. Those details should be subtle, balanced, and expertly tuned so the symbol feels engineered rather than accidental. The craftsmanship should be obvious: clean joins, consistent rhythm, and a silhouette that remains memorable even in monochrome.
+
+Typography, when paired with the mark, should remain secondary and spare. The symbol should do most of the communication. If words appear, they should sit beside the mark with generous breathing room and a neutral modern sans serif. The icon itself must carry the brand independently, with the polish and authority of a macOS-native productivity tool built with deep expertise and painstaking care.

@@ -1,0 +1,40 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install CMake
+        uses: jwlawson/actions-setup-cmake@v2
+
+      - name: Build whisper.cpp
+        shell: pwsh
+        run: |
+          git clone --depth 1 https://github.com/ggml-org/whisper.cpp.git _whisper
+          cmake -S _whisper -B _whisper/build -DWHISPER_BUILD_SERVER=ON -DBUILD_SHARED_LIBS=ON
+          cmake --build _whisper/build --config Release --parallel
+
+      - name: Bundle whisper binaries
+        run: node scripts/bundle-whisper-win.mjs --prefix _whisper/build/bin/Release
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build WisprVibe for Windows
+        run: npm run build:win
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: WisprVibe-Windows
+          path: release/*.exe

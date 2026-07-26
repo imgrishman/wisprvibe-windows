@@ -1,0 +1,32 @@
+appId: com.grish.wisprvibe
+productName: WisprVibe
+directories:
+  output: release
+files:
+  - dist/main/**
+  - dist/preload/**
+  - dist/renderer/**
+  - package.json
+asarUnpack:
+  - "**/node_modules/node-global-key-listener/**"
+win:
+  target:
+    - nsis
+  icon: resources/icon.svg
+  artifactName: WisprVibe-${version}-x64-setup.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+extraResources:
+  - from: resources/tray.png
+    to: tray.png
+  - from: resources/tray@2x.png
+    to: tray@2x.png
+  - from: resources/welcome
+    to: welcome
+    filter:
+      - "**/*"
+  - from: resources/whisper
+    to: whisper
+    filter:
+      - "**/*"

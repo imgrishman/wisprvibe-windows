@@ -1,0 +1,81 @@
+# ───── OS ─────
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ───── Editor / IDE ─────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ───── Logs ─────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ───── Node / npm ─────
+node_modules/
+.npm
+.eslintcache
+.node_repl_history
+*.tgz
+
+# ───── Env / secrets ─────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.cer
+*.p8
+
+# ───── Build output ─────
+dist/
+build/
+out/
+release/
+*.dmg
+*.dmg.blockmap
+*.zip
+*.tar.gz
+builder-debug.yml
+builder-effective-config.yaml
+
+# ───── Vite ─────
+.vite/
+vite.config.*.timestamp-*
+
+# ───── TypeScript ─────
+*.tsbuildinfo
+
+# ───── Cloudflare Wrangler ─────
+.wrangler/
+wrangler.toml.bak
+
+# ───── Test / coverage ─────
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# ───── Electron-builder caches ─────
+.cache/
+
+# ───── Local model / runtime data (large) ─────
+*.bin
+!resources/whisper/**/*.bin
+
+# ───── Temp ─────
+tmp/
+temp/

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Welcome to WisprVibe</title>
+<style>
+  :root {
+    --bg: #0b0713;
+    --bg-2: #110a1c;
+    --panel: #170f24;
+    --panel-2: #0f0a18;
+    --border: rgba(255, 138, 204, 0.08);
+    --border-2: rgba(255, 138, 204, 0.18);
+    --text: #f0e7f3;
+    --text-muted: #b3a5bf;
+    --text-faint: #7a6f87;
+    --accent: #ff4fb3;
+    --accent-2: #ff8a3d;
+    --good: #5fe3a9;
+    --warn: #f5a623;
+    --bad: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background:
+      radial-gradient(1100px 600px at 50% -200px, rgba(255, 79, 179, 0.18), transparent 65%),
+      radial-gradient(900px 400px at 90% 120%, rgba(255, 138, 61, 0.10), transparent 70%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 56px 32px 96px;
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0 0 10px;
+    background: linear-gradient(135deg, #fff 0%, #ffd4ec 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: 540px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 79, 179, 0.10);
+    border: 1px solid rgba(255, 79, 179, 0.32);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
+  .badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--good);
+  }
+
+  section {
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: 0 0 18px;
+  }
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  p {
+    color: var(--text-muted);
+    margin: 0 0 12px;
+  }
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1a1d27;
+    border: 1px solid var(--border-2);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 1px 2px rgba(0,0,0,0.4);
+    color: #fff;
+    font-family: "SF Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+  code.inline {
+    background: var(--panel);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: "SF Mono", ui-monospace, monospace;
+    font-size: 13px;
+    color: #c2d4ff;
+    border: 1px solid var(--border);
+  }
+
+  /* Step list */
+  .steps {
+    display: grid;
+    gap: 18px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    transition: border-color 200ms;
+  }
+  .step:hover { border-color: var(--border-2); }
+  .step .num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #1a0a18;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(255, 79, 179, 0.25);
+  }
+  .step h3 { margin-bottom: 4px; }
+  .step .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .step .actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 79, 179, 0.12);
+    border: 1px solid rgba(255, 79, 179, 0.32);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 160ms;
+  }
+  .step .actions a:hover { background: rgba(255, 79, 179, 0.20); }
+  .step .actions a.secondary {
+    background: transparent;
+    border-color: var(--border-2);
+    color: var(--text-muted);
+  }
+  .step .actions a.secondary:hover {
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+  }
+
+  /* Hotkey table */
+  .hotkeys {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .hotkeys .row {
+    display: contents;
+  }
+  .hotkeys .row > * {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hotkeys .row:last-child > * {
+    border-bottom: none;
+  }
+  .hotkeys .row .key {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel-2);
+    border-right: 1px solid var(--border);
+  }
+  .hotkeys .row .desc {
+    color: var(--text-muted);
+  }
+
+  /* Screenshots grid */
+  .shots {
+    display: grid;
+    gap: 28px;
+  }
+  .shot {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .shot .caption {
+    padding: 18px 22px;
+  }
+  .shot .caption h3 { margin-bottom: 4px; }
+  .shot .caption p { margin: 0; }
+
+  /* Tip box */
+  .tip {
+    background: linear-gradient(135deg, rgba(255, 138, 61, 0.08), rgba(255, 79, 179, 0.08));
+    border: 1px solid rgba(255, 138, 61, 0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: var(--text);
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tip strong { color: var(--accent-2); }
+  .tip svg { flex-shrink: 0; margin-top: 2px; }
+
+  footer {
+    margin-top: 64px;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 13px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 32px; }
+    .wrap { padding: 32px 18px 64px; }
+    .step { padding: 18px 16px; }
+    .hotkeys { grid-template-columns: 1fr; }
+    .hotkeys .row .key { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="wv-panel" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#1d1028" />
+            <stop offset="1" stop-color="#0b0713" />
+          </linearGradient>
+          <linearGradient id="wv-wave" x1="14" y1="18" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ff4fb3" />
+            <stop offset="1" stop-color="#ff8a3d" />
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="52" height="52" rx="14" fill="url(#wv-panel)" />
+        <rect x="8.5" y="8.5" width="47" height="47" rx="12" fill="none" stroke="#ff8acc" stroke-opacity="0.35" />
+        <path d="M14 34c3-6 6-10 10-10 4 0 6 4 8 7 2 3 4 7 8 7 4 0 7-4 10-10" fill="none" stroke="url(#wv-wave)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="22" cy="24" r="3" fill="#ff4fb3" />
+        <circle cx="42" cy="40" r="3" fill="#ff8a3d" />
+      </svg>
+    </div>
+    <div class="badge"><span class="dot"></span> Local-first · No subscription</div>
+    <h1>Welcome to WisprVibe</h1>
+    <p>Hold a key, speak naturally, release — your words appear wherever you're typing. Everything runs locally with whisper.cpp.</p>
+  </header>
+
+  <section>
+    <h2>Getting Started</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Grant macOS permissions</h3>
+          <p>WisprVibe needs three macOS permissions. The app prompts you on first launch — click <em>Allow</em> on each. If a prompt was missed, open Settings and use the buttons below.</p>
+          <ul style="color: var(--text-muted); margin: 8px 0 0 18px; padding: 0;">
+            <li><strong style="color: var(--text);">Microphone</strong> — capture your voice</li>
+            <li><strong style="color: var(--text);">Input Monitoring</strong> — detect the global hotkey</li>
+            <li><strong style="color: var(--text);">Accessibility</strong> — paste transcribed text into the focused app</li>
+          </ul>
+          <div class="actions">
+            <a href="#" data-action="open-settings">Open WisprVibe Settings</a>
+            <a href="#" class="secondary" data-action="open-input-monitoring">Input Monitoring pane</a>
+            <a href="#" class="secondary" data-action="open-accessibility">Accessibility pane</a>
+          </div>
+          <div class="tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5fe3a9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><circle cx="12" cy="8" r="0.5" fill="#5fe3a9"/></svg>
+            <span><strong>If a permission says "denied" after toggling it ON</strong>, click <em>Reactivate listener</em> in Settings — macOS only delivers events to processes started after the grant.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Wait for the Whisper model (~1.6 GB, one time)</h3>
+          <p>On first launch the Whisper Large v3 Turbo model downloads in the background. Watch progress in <strong>Settings → Transcription engine</strong>. The model is stored locally once and reused forever after.</p>
+          <div class="tip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5fe3a9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><circle cx="12" cy="8" r="0.5" fill="#5fe3a9"/></svg>
+            <span><strong>The transcription engine is bundled.</strong> WisprVibe ships with a self-contained <a href="https://github.com/ggerganov/whisper.cpp" target="_blank" style="color: var(--accent);">whisper.cpp</a> binary built with Apple Metal acceleration. No Homebrew, no extra installs.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Hold <kbd>Fn</kbd> and speak</h3>
+          <p>Click into any text field anywhere on your Mac — Messages, browser, Notes, Slack — then hold <kbd>Fn</kbd>, speak naturally, and release. The Flow Bar at the bottom of your screen shows a live waveform while you talk. On release, your transcript pastes into the field.</p>
+          <div class="actions">
+            <a href="#" data-action="start-dictation">Start a test dictation</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Tweak vocabulary &amp; replacements</h3>
+          <p>Improve accuracy for names and acronyms in <strong>Dictionary</strong>. Star a word so Whisper biases towards it. Add quick text expansions in <strong>Snippets</strong> (e.g. <code class="inline">my email</code> → <code class="inline">grish@example.com</code>).</p>
+          <div class="actions">
+            <a href="#" data-action="open-dictionary">Open Dictionary</a>
+            <a href="#" class="secondary" data-action="open-snippets">Open Snippets</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hotkey reference</h2>
+    <div class="hotkeys">
+      <div class="row">
+        <div class="key"><kbd>Fn</kbd> hold</div>
+        <div class="desc">Push-to-talk. Speak while holding, release to transcribe and paste.</div>
+      </div>
+      <div class="row">
+        <div class="key"><kbd>Fn</kbd> <kbd>Fn</kbd> double-tap</div>
+        <div class="desc">Hands-free mode. Tap once to start, tap again to stop.</div>
+      </div>
+      <div class="row">
+        <div class="key"><kbd>Esc</kbd></div>
+        <div class="desc">Cancel an in-progress dictation without transcribing.</div>
+      </div>
+      <div class="row">
+        <div class="key">Say <em>"press enter"</em></div>
+        <div class="desc">Auto-submit the field after pasting (great for chat apps). Toggle in Settings.</div>
+      </div>
+      <div class="row">
+        <div class="key">Say <em>"new line"</em>, <em>"new paragraph"</em></div>
+        <div class="desc">Smart formatting commands. Insert real line breaks and paragraph breaks.</div>
+      </div>
+    </div>
+    <p style="margin-top: 14px; font-size: 13px; color: var(--text-faint);">Don't like Fn? Click <strong>Capture</strong> in Settings → Shortcuts and press any key, including special media keys.</p>
+  </section>
+
+  <section>
+    <h2>Take a tour</h2>
+    <div class="shots">
+      <div class="shot">
+        <img src="img/home.png" alt="WisprVibe Home" />
+        <div class="caption">
+          <h3>Home — your dictation dashboard</h3>
+          <p>See recent transcripts, words dictated, and your average words-per-minute. Hold <kbd>Fn</kbd> from anywhere — you don't need this window to be focused.</p>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="img/settings.png" alt="WisprVibe Settings" />
+        <div class="caption">
+          <h3>Settings — permissions, hotkey, behavior</h3>
+          <p>One place for everything: macOS permissions, hotkey capture (works for Fn and other special keys), live key-event diagnostics, languages, smart formatting, and the model status panel.</p>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="img/history.png" alt="WisprVibe History" />
+        <div class="caption">
+          <h3>History — every transcript, searchable</h3>
+          <p>Re-copy old dictations or retry a transcription if a take didn't come out right. Audio recovery means a crashed transcription can still be re-run from saved audio.</p>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="img/dictionary.png" alt="WisprVibe Dictionary" />
+        <div class="caption">
+          <h3>Dictionary — train Whisper on your vocabulary</h3>
+          <p>Add custom words and replacements. Star a word to feed it as a prompt to Whisper, dramatically improving recognition for names, brand terms, and acronyms.</p>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="img/snippets.png" alt="WisprVibe Snippets" />
+        <div class="caption">
+          <h3>Snippets — voice-triggered text expansion</h3>
+          <p>Define short triggers like <code class="inline">my email</code> that expand to longer text. Spoken triggers are matched after transcription and replaced inline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <p>Everything stays on this Mac. Audio capture, transcription via whisper.cpp, history, dictionary, and snippets are all stored locally under <code class="inline">~/Library/Application Support/wisprvibe</code>. There is no backend service and no telemetry. You can wipe everything with <strong>Privacy mode</strong> in Settings.</p>
+  </section>
+
+  <footer>
+    WisprVibe · local dictation · built with whisper.cpp · <a href="#" data-action="open-hub">Open the Hub</a>
+  </footer>
+</div>
+
+<script>
+  // The page is opened both as a standalone Electron window (with IPC) and
+  // potentially via a regular browser. When IPC is available we wire the
+  // CTA links to actually drive the app.
+  document.querySelectorAll('a[data-action]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const action = a.getAttribute('data-action');
+      if (window.voiceFlowWelcome && typeof window.voiceFlowWelcome.run === 'function') {
+        window.voiceFlowWelcome.run(action);
+      } else {
+        console.log('action requested but no IPC bridge:', action);
+      }
+    });
+  });
+</script>
+</body>
+</html>

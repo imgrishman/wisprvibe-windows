@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:* ws://localhost:*" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WisprVibe</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body, #root { height: 100%; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+        color: #e6e8ee;
+        background: #0a0b0f;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+      * { box-sizing: border-box; }
+      button { font-family: inherit; }
+      input, textarea, select { font-family: inherit; }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+      ::-webkit-scrollbar-track { background: transparent; }
+    </style>
+  </head>
+  <body><div id="root"></div><script type="module" src="./hub.tsx"></script></body>
+</html>

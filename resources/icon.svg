@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="WisprVibe">
+  <defs>
+    <linearGradient id="panel" x1="80" y1="80" x2="944" y2="944" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d1028" />
+      <stop offset="1" stop-color="#0b0713" />
+    </linearGradient>
+    <linearGradient id="wave" x1="180" y1="280" x2="850" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff4fb3" />
+      <stop offset="1" stop-color="#ff8a3d" />
+    </linearGradient>
+    <linearGradient id="wave2" x1="120" y1="540" x2="900" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff4fb3" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0.45" />
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="512" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff4fb3" stop-opacity="0.20" />
+      <stop offset="0.6" stop-color="#ff4fb3" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded squircle panel (macOS style) -->
+  <rect x="96" y="96" width="832" height="832" rx="224" fill="url(#panel)" />
+
+  <!-- Subtle inner glow -->
+  <rect x="96" y="96" width="832" height="832" rx="224" fill="url(#glow)" />
+
+  <!-- Inner stroke for definition -->
+  <rect x="136" y="136" width="752" height="752" rx="192" fill="none" stroke="#ff8acc" stroke-opacity="0.30" stroke-width="3" />
+
+  <!-- Background wave (faint, behind the main wave) -->
+  <path
+    d="M170 540 C 290 410, 360 410, 460 540 S 660 670, 760 540 S 940 410, 854 540"
+    fill="none"
+    stroke="url(#wave2)"
+    stroke-width="36"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.6"
+  />
+
+  <!-- Main waveform: a smooth speaking sound wave -->
+  <path
+    d="M180 540 C 280 320, 380 320, 460 510 C 540 700, 620 700, 700 510 C 760 360, 830 360, 880 480"
+    fill="none"
+    stroke="url(#wave)"
+    stroke-width="56"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Voice "vibe" dots  like resonance points along the wave -->
+  <circle cx="320" cy="380" r="32" fill="#ff4fb3" />
+  <circle cx="704" cy="660" r="32" fill="#ff8a3d" />
+
+  <!-- Tiny accent dots for energy -->
+  <circle cx="220" cy="640" r="14" fill="#ff8a3d" opacity="0.7" />
+  <circle cx="820" cy="380" r="14" fill="#ff4fb3" opacity="0.7" />
+</svg>

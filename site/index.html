@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wisprvibe | Speak Volume</title>
+    <meta
+      name="description"
+      content="wisprvibe is local-first dictation for macOS. Speak faster, keep control, and download instantly."
+    />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:title" content="wisprvibe | Speak Volume" />
+    <meta
+      property="og:description"
+      content="Your hardware. Your voice. Our engine. The subscription model is officially extinct."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wisprvibe.com/" />
+    <meta property="og:image" content="./favicon.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="wisprvibe | Speak Volume" />
+    <meta
+      name="twitter:description"
+      content="Your hardware. Your voice. Our engine. The subscription model is officially extinct."
+    />
+    <meta name="twitter:image" content="./favicon.svg" />
+    <link rel="canonical" href="https://wisprvibe.com/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise-layer" aria-hidden="true"></div>
+    <div class="light light-a" aria-hidden="true"></div>
+    <div class="light light-b" aria-hidden="true"></div>
+
+    <header class="nav-wrap">
+      <nav class="nav">
+        <button class="brand" data-scroll="home" type="button">
+          <span class="brand-dot"><img src="./favicon.svg" alt="wisprvibe logo" /></span>
+          <span>wisprvibe</span>
+        </button>
+        <div class="desktop-links">
+          <button type="button" data-scroll="lab">The_Lab</button>
+          <button type="button" data-scroll="spec">Spec</button>
+          <button type="button" data-scroll="bin">Binary</button>
+        </div>
+        <a class="btn btn-outline desktop-download" href="/download/mac">Download for Mac</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu">Menu</button>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu">
+        <button type="button" data-scroll="lab">The_Lab</button>
+        <button type="button" data-scroll="spec">Spec</button>
+        <button type="button" data-scroll="bin">Binary</button>
+        <a href="/download/mac">Download for Mac</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero section">
+        <div class="bg-word" aria-hidden="true">Sonic</div>
+        <div class="hero-content">
+          <p class="tag">Local Processing v2.3.0</p>
+          <h1>Speak<br /><span class="underline">Volume</span></h1>
+          <p class="hero-sub">
+            "Your hardware. Your voice. Our engine. The subscription model is officially extinct."
+          </p>
+          <a class="btn btn-primary hero-btn" href="/download/mac">Download for Mac</a>
+        </div>
+      </section>
+
+      <section id="lab" class="section lab">
+        <div class="lab-grid">
+          <div class="lab-copy">
+            <p class="kicker">Transformation_Module</p>
+            <h2>From noise to narrative.</h2>
+            <p>
+              Watch raw verbal entropy get structured by a local engine in real-time. No cloud required.
+            </p>
+          </div>
+          <div class="lab-card">
+            <p class="lab-meta">Buffer_Stream_Input_01</p>
+            <p class="lab-before">"so basically i was thinking we should maybe call him today or tomorrow..."</p>
+            <p class="lab-after">"I suggest we contact him today or tomorrow, depending on availability."</p>
+            <div class="lab-footer">
+              <div class="bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span>Inference Complete</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="spec" class="section spec">
+        <div class="spec-head">
+          <h2>The Blueprint</h2>
+        </div>
+        <div class="spec-grid">
+          <article class="spec-item">
+            <p class="kicker">Core_Architecture</p>
+            <h3>M-Series Optimization</h3>
+            <p>
+              Built for Apple Silicon with efficient local inference that keeps latency low and workflows
+              smooth.
+            </p>
+          </article>
+          <article class="spec-item">
+            <p class="kicker">Data_Integrity</p>
+            <h3>Hardened Privacy</h3>
+            <p>
+              Local-first by design. Your dictated content stays under your control and out of cloud lock-in.
+            </p>
+          </article>
+          <aside class="spec-stats">
+            <p class="kicker">Hardware Monitor</p>
+            <div class="progress">
+              <div class="progress-label"><span>Inference Speed</span><span>4x Realtime</span></div>
+              <div class="track"><div class="fill"></div></div>
+            </div>
+            <div class="stat-grid">
+              <div><p>RAM_USAGE</p><strong>142MB</strong></div>
+              <div><p>MODEL_SIZE</p><strong>74MB</strong></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="bin" class="section cta">
+        <h2>Shut Up<br />& Speak.</h2>
+        <a class="btn btn-primary cta-btn" href="/download/mac">Download for Mac</a>
+        <p class="cta-meta">Verified Sec. · OS Signed · M1/M2/M3/M4 Native</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h4>wisprvibe</h4>
+          <p>A high-performance utility for privacy-conscious verbal workers.</p>
+        </div>
+        <div>
+          <p class="kicker">Logic</p>
+          <a href="/download/mac">Builds</a>
+          <a href="/vs/wispr-flow.html">Comparisons</a>
+        </div>
+        <div>
+          <p class="kicker">Social</p>
+          <a href="https://wisprvibe.com/" target="_blank" rel="noreferrer">Website</a>
+          <a href="mailto:hello@wisprvibe.com">Contact</a>
+        </div>
+        <div>
+          <p class="kicker">Legal</p>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </div>
+      </div>
+      <p class="footer-note">Verifying_Integrity_Of_Your_Silence_©2026</p>
+    </footer>
+
+    <a class="mobile-download" href="/download/mac">Download for Mac</a>
+    <script src="./app.js"></script>
+  </body>
+</html>
